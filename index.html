@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VOUFA — Crafted for Her</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --black:   #0A0A0A;
+      --black2:  #111111;
+      --black3:  #1A1A1A;
+      --beige:   #F5EFE6;
+      --beige2:  #EDE4D8;
+      --beige3:  #D4C5A9;
+      --beige4:  #C2AF92;
+      --beige5:  #A89070;
+      --white:   #FDFAF7;
+      --text:    #1A1A1A;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--beige);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--beige2); }
+    ::-webkit-scrollbar-thumb { background: var(--black); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5rem;
+      transition: background .4s, box-shadow .4s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 30px rgba(0,0,0,.3);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; letter-spacing: .3em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; align-items:center; }
+    .nav-links a {
+      text-decoration: none; font-size: .72rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--beige3); }
+    .nav-cta {
+      background: var(--beige3) !important;
+      color: var(--black) !important;
+      padding: .55rem 1.6rem; border-radius: 2px;
+      transition: background .3s !important;
+    }
+    .nav-cta:hover { background: var(--beige4) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset:0;
+      background: var(--black);
+    }
+    .hero-grain {
+      position: absolute; inset:0; opacity:.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+    .hero-lines {
+      position: absolute; inset:0; opacity:.06;
+      background-image: repeating-linear-gradient(
+        90deg, var(--beige3) 0, var(--beige3) 1px, transparent 0, transparent 80px);
+    }
+    .hero-glow {
+      position: absolute; border-radius:50%;
+      background: radial-gradient(circle, rgba(212,197,169,.12), transparent 65%);
+    }
+    .hero-glow.a { width:800px; height:800px; top:-200px; right:-100px; animation: glowPulse 7s ease-in-out infinite; }
+    .hero-glow.b { width:500px; height:500px; bottom:-100px; left:-50px; animation: glowPulse 5s ease-in-out infinite 2s; }
+    @keyframes glowPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+    .hero-left {
+      position: relative; z-index:2;
+      padding: 0 5rem; max-width: 680px;
+      animation: fadeUp .9s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items:center; gap:.8rem;
+      color: var(--beige3); font-size: .68rem; letter-spacing:.3em;
+      text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content:''; display:block; width:30px; height:1px; background:var(--beige3);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 300;
+      color: var(--white); line-height: 1.0; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--beige3); }
+    .hero-desc {
+      font-size: .85rem; font-weight: 300; line-height: 1.9;
+      color: rgba(255,255,255,.55); letter-spacing:.08em;
+      max-width: 440px; margin-bottom: 3rem;
+    }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-black {
+      background: var(--beige3); color: var(--black);
+      padding: 1rem 2.8rem; border:none; border-radius:2px;
+      font-family:'Montserrat',sans-serif; font-size:.75rem;
+      letter-spacing:.2em; text-transform:uppercase;
+      text-decoration:none; cursor:pointer;
+      transition: background .3s, transform .2s;
+    }
+    .btn-black:hover { background:var(--beige4); transform:translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color:var(--white);
+      padding: 1rem 2.8rem; border:1px solid rgba(212,197,169,.35);
+      border-radius:2px; font-family:'Montserrat',sans-serif; font-size:.75rem;
+      letter-spacing:.2em; text-transform:uppercase;
+      text-decoration:none; cursor:pointer;
+      transition: border-color .3s, background .3s;
+    }
+    .btn-ghost:hover { border-color:var(--beige3); background:rgba(212,197,169,.08); }
+
+    .hero-right {
+      position: absolute; right:0; top:0; bottom:0; width:45%;
+      display:flex; align-items:center; justify-content:center;
+      z-index:1;
+    }
+    .hero-bag-wrap {
+      position:relative; width:380px; height:480px;
+      animation: fadeUp 1.1s ease .2s both;
+    }
+    /* Big CSS Tote Bag */
+    .big-bag {
+      position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+      width:280px;
+    }
+    .big-bag-handle {
+      width:120px; height:80px; margin:0 auto;
+      border:5px solid var(--beige3);
+      border-bottom:none; border-radius:40px 40px 0 0;
+    }
+    .big-bag-body {
+      width:280px; height:300px;
+      background: linear-gradient(160deg, #2A2A2A 0%, #1A1A1A 50%, #111 100%);
+      border-radius:8px 8px 16px 16px;
+      position:relative; overflow:hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .big-bag-body::before {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, rgba(212,197,169,.08) 0%, transparent 60%);
+    }
+    .big-bag-strap {
+      position:absolute; top:30px; left:0; right:0;
+      height:1px; background:rgba(212,197,169,.2);
+    }
+    .big-bag-strap::after {
+      content:'VOUFA';
+      position:absolute; left:50%; transform:translateX(-50%);
+      top:-10px; font-size:.55rem; letter-spacing:.4em;
+      color:rgba(212,197,169,.5); font-family:'Montserrat',sans-serif;
+    }
+    .big-bag-clasp {
+      position:absolute; bottom:80px; left:50%; transform:translateX(-50%);
+      width:40px; height:24px;
+      border:2px solid var(--beige3); border-radius:20px;
+    }
+    .big-bag-clasp::after {
+      content:'';
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:12px; height:12px;
+      background:var(--beige3); border-radius:50%;
+    }
+    .big-bag-shadow {
+      position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
+      width:240px; height:30px;
+      background: radial-gradient(ellipse, rgba(0,0,0,.4), transparent 70%);
+    }
+    .bag-tag-float {
+      position:absolute; top:60px; right:-10px;
+      background:var(--beige); padding:.7rem 1rem;
+      border-radius:4px; box-shadow:0 8px 30px rgba(0,0,0,.3);
+      font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--black); animation: floatY 3s ease-in-out infinite;
+    }
+    .bag-tag-float strong { display:block; font-size:.8rem; color:var(--black3); margin-bottom:.1rem; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .bag-pill {
+      position:absolute; bottom:80px; left:-20px;
+      background:var(--black3); border:1px solid rgba(212,197,169,.2);
+      padding:.5rem 1rem; border-radius:20px;
+      display:flex; align-items:center; gap:.5rem;
+      animation: floatY 3s ease-in-out infinite 1s;
+    }
+    .bag-pill-dot { width:8px; height:8px; border-radius:50%; background:var(--beige3); }
+    .bag-pill span { font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+
+    .hero-scroll {
+      position:absolute; bottom:2.5rem; left:5rem;
+      display:flex; align-items:center; gap:1rem;
+      color:rgba(255,255,255,.35); font-size:.62rem; letter-spacing:.25em; text-transform:uppercase;
+      z-index:2;
+    }
+    .scroll-bar { width:40px; height:1px; background:rgba(255,255,255,.2); position:relative; overflow:hidden; }
+    .scroll-bar::after {
+      content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+      background:var(--beige3); animation:scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim { 0%{left:-100%} 100%{left:100%} }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      padding:1.2rem 0; background:var(--black2); overflow:hidden;
+      border-top:1px solid rgba(212,197,169,.1);
+      border-bottom:1px solid rgba(212,197,169,.1);
+    }
+    .marquee-track {
+      display:flex; width:max-content;
+      animation: marquee 25s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state:paused; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item {
+      display:flex; align-items:center; gap:1.2rem;
+      padding:0 2.5rem; font-size:.65rem; letter-spacing:.25em;
+      text-transform:uppercase; color:rgba(255,255,255,.4); white-space:nowrap;
+    }
+    .marquee-dot { color:var(--beige3); font-size:.7rem; }
+
+    /* ── SECTION HEADER ── */
+    .section-header { text-align:center; margin-bottom:4rem; }
+    .s-eyebrow {
+      display:inline-flex; align-items:center; gap:.7rem;
+      color:var(--beige5); font-size:.65rem; letter-spacing:.3em;
+      text-transform:uppercase; margin-bottom:1rem;
+    }
+    .s-eyebrow::before, .s-eyebrow::after {
+      content:''; width:24px; height:1px; background:var(--beige5);
+    }
+    .section-header h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,4vw,3.2rem); font-weight:300;
+      color:var(--black); line-height:1.1;
+    }
+    .section-header h2 em { font-style:italic; color:var(--beige5); }
+    .s-line { width:50px; height:1px; background:var(--beige3); margin:1.2rem auto 0; }
+
+    /* ── HERITAGE LAUNCH ── */
+    .heritage-launch {
+      background:var(--black); padding:6rem 5rem;
+      display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+    }
+    .hl-text .launch-badge {
+      display:inline-block; border:1px solid rgba(212,197,169,.3);
+      color:var(--beige3); font-size:.62rem; letter-spacing:.3em;
+      text-transform:uppercase; padding:.45rem 1.2rem; margin-bottom:2rem;
+    }
+    .hl-text h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.5rem,4.5vw,4rem); font-weight:300;
+      color:var(--white); line-height:1.05; margin-bottom:1.5rem;
+    }
+    .hl-text h2 em { font-style:italic; color:var(--beige3); }
+    .hl-text p {
+      font-size:.84rem; line-height:2; color:rgba(255,255,255,.5);
+      max-width:440px; margin-bottom:2.5rem;
+    }
+    .hl-features {
+      display:flex; flex-direction:column; gap:.8rem; margin-bottom:2.5rem;
+    }
+    .hl-feature {
+      display:flex; align-items:center; gap:1rem;
+      font-size:.75rem; color:rgba(255,255,255,.6); letter-spacing:.08em;
+    }
+    .hl-feature::before {
+      content:''; width:20px; height:1px; background:var(--beige3); flex-shrink:0;
+    }
+
+    .hl-visual { display:flex; justify-content:center; align-items:center; position:relative; }
+    .hl-bag-wrap {
+      position:relative; width:320px; height:400px;
+    }
+    .hl-bag-card {
+      position:absolute; inset:0;
+      background:linear-gradient(145deg, #1E1E1E, #0A0A0A);
+      border:1px solid rgba(212,197,169,.12);
+      border-radius:8px; overflow:hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,.5);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem;
+    }
+    .hl-bag-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(212,197,169,.05) 0%, transparent 60%);
+    }
+    .hl-bag-card svg { width:120px; position:relative; z-index:1; }
+    .hl-bag-label {
+      position:relative; z-index:1; text-align:center;
+    }
+    .hl-bag-label span {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.5rem; color:rgba(255,255,255,.8); letter-spacing:.2em; display:block;
+    }
+    .hl-bag-label small {
+      font-size:.58rem; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--beige3);
+    }
+    .hl-badge-corner {
+      position:absolute; top:1rem; right:1rem; z-index:2;
+      background:var(--beige3); color:var(--black);
+      font-size:.58rem; letter-spacing:.2em; text-transform:uppercase;
+      padding:.35rem .8rem; border-radius:2px;
+    }
+    .hl-num-tag {
+      position:absolute; bottom:-12px; left:50%; transform:translateX(-50%);
+      background:var(--beige2); color:var(--black);
+      font-size:.62rem; letter-spacing:.15em; text-transform:uppercase;
+      padding:.5rem 1.2rem; border-radius:2px; white-space:nowrap;
+      box-shadow:0 4px 20px rgba(0,0,0,.2);
+    }
+    .hl-glow {
+      position:absolute; inset:-40px;
+      background:radial-gradient(circle at 50% 50%, rgba(212,197,169,.06), transparent 70%);
+    }
+
+    /* ── CATEGORIES ── */
+    .categories { padding:6rem 5rem; background:var(--beige); }
+    .cat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+    .cat-card {
+      position:relative; overflow:hidden; border-radius:4px;
+      aspect-ratio:3/4; cursor:pointer;
+      transition:transform .4s, box-shadow .4s;
+    }
+    .cat-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,.15); }
+    .cat-card:hover .cat-inner { transform:scale(1.06); }
+    .cat-card:hover .cat-overlay { opacity:1; }
+    .cat-card:hover .cat-arrow { transform:translateX(6px); }
+
+    .cat-inner {
+      width:100%; height:100%; transition:transform .6s ease;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .cat-card.ct { .cat-inner { background:linear-gradient(160deg, #1A1A1A, #333); } }
+    .cat-card.cs { .cat-inner { background:linear-gradient(160deg, #111, #2A2A2A); } }
+    .cat-card.csl { .cat-inner { background:linear-gradient(160deg, #222, #0A0A0A); } }
+    .cat-card.cc { .cat-inner { background:linear-gradient(160deg, #1E1E1E, #3A3A3A); } }
+    .ct .cat-inner { background:linear-gradient(160deg, #1A1A1A, #333); }
+    .cs .cat-inner { background:linear-gradient(160deg, #111, #2A2A2A); }
+    .csl .cat-inner { background:linear-gradient(160deg, #222, #0A0A0A); }
+    .cc .cat-inner { background:linear-gradient(160deg, #1E1E1E, #3A3A3A); }
+
+    .cat-svg { width:55%; max-width:160px; opacity:.75; }
+
+    .cat-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.1) 55%, transparent 100%);
+      padding:1.8rem; display:flex; flex-direction:column; justify-content:flex-end;
+      opacity:.8; transition:opacity .35s;
+    }
+    .cat-tag {
+      font-size:.58rem; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--beige3); margin-bottom:.5rem;
+    }
+    .cat-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.9rem; font-weight:400; color:var(--white); margin-bottom:.8rem;
+    }
+    .cat-cta {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-size:.65rem; letter-spacing:.18em; text-transform:uppercase;
+      color:rgba(255,255,255,.55); text-decoration:none;
+    }
+    .cat-arrow { transition:transform .3s; }
+    .cat-pill {
+      position:absolute; top:1rem; left:1rem;
+      background:var(--beige3); color:var(--black);
+      font-size:.56rem; letter-spacing:.18em; text-transform:uppercase;
+      padding:.3rem .7rem; border-radius:2px;
+    }
+
+    /* ── PRODUCTS ── */
+    .products { padding:6rem 5rem; background:var(--beige2); }
+    .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .prod-card {
+      background:var(--white); overflow:hidden;
+      transition:box-shadow .35s, transform .35s;
+    }
+    .prod-card:hover { box-shadow:0 20px 60px rgba(0,0,0,.1); transform:translateY(-4px); }
+    .prod-img { aspect-ratio:1/1; position:relative; overflow:hidden; }
+    .prod-bg {
+      width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+      transition:transform .5s ease;
+    }
+    .prod-card:hover .prod-bg { transform:scale(1.05); }
+    .pr1 .prod-bg { background:linear-gradient(135deg, #1A1A1A, #333); }
+    .pr2 .prod-bg { background:linear-gradient(135deg, #111, #222); }
+    .pr3 .prod-bg { background:linear-gradient(135deg, #0A0A0A, #2A2A2A); }
+    .prod-svg { width:50%; max-width:130px; opacity:.8; }
+    .prod-badge {
+      position:absolute; top:.8rem; left:.8rem;
+      font-size:.56rem; letter-spacing:.18em; text-transform:uppercase;
+      padding:.3rem .7rem;
+    }
+    .badge-heritage { background:var(--beige3); color:var(--black); }
+    .badge-new { background:var(--black); color:var(--white); }
+    .prod-wish {
+      position:absolute; top:.8rem; right:.8rem;
+      width:32px; height:32px; background:rgba(255,255,255,.9);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:.9rem;
+    }
+    .prod-info { padding:1.4rem 1.6rem 1rem; }
+    .prod-cat { font-size:.58rem; letter-spacing:.25em; text-transform:uppercase; color:var(--beige5); margin-bottom:.4rem; }
+    .prod-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.4rem; font-weight:400; color:var(--black); margin-bottom:.5rem;
+    }
+    .prod-price { font-size:.82rem; color:var(--black); font-weight:500; }
+    .prod-price s { color:#aaa; margin-right:.3rem; font-weight:300; }
+    .prod-foot {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 1.6rem; border-top:1px solid var(--beige2);
+    }
+    .prod-colors { display:flex; gap:.4rem; }
+    .cdot {
+      width:13px; height:13px; border-radius:50%;
+      border:2px solid var(--white); box-shadow:0 0 0 1px #ccc; cursor:pointer;
+    }
+    .add-btn {
+      background:var(--black); color:var(--white);
+      border:none; padding:.55rem 1.2rem;
+      font-family:'Montserrat',sans-serif; font-size:.65rem;
+      letter-spacing:.15em; text-transform:uppercase; cursor:pointer;
+      transition:background .3s;
+    }
+    .add-btn:hover { background:var(--black3); }
+
+    /* ── HERITAGE STORY ── */
+    .story {
+      padding:7rem 5rem;
+      background:var(--black);
+      display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center;
+    }
+    .story-img { position:relative; display:flex; justify-content:center; }
+    .story-card {
+      width:360px; height:460px; position:relative;
+      background:linear-gradient(145deg, #1A1A1A, #0D0D0D);
+      border:1px solid rgba(212,197,169,.1);
+      border-radius:6px; overflow:hidden;
+      box-shadow:0 40px 80px rgba(0,0,0,.5);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .story-card::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(
+        -45deg, rgba(212,197,169,.025) 0, rgba(212,197,169,.025) 1px, transparent 0, transparent 28px);
+    }
+    .story-card-inner {
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; align-items:center; gap:1.5rem;
+    }
+    .story-card-inner svg { width:110px; }
+    .story-card-inner .sc-label {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.3rem; letter-spacing:.3em; color:rgba(255,255,255,.6);
+    }
+    .story-accent-box {
+      position:absolute; bottom:-16px; right:-16px;
+      width:140px; height:140px; border:1px solid rgba(212,197,169,.15);
+      border-radius:4px; z-index:-1;
+    }
+    .story-dot-grid {
+      position:absolute; top:-16px; left:-16px;
+      width:70px; height:70px;
+      background-image:radial-gradient(circle, rgba(212,197,169,.3) 1px, transparent 1px);
+      background-size:10px 10px;
+    }
+    .story-text .st-badge {
+      display:inline-flex; align-items:center; gap:.7rem;
+      color:var(--beige3); font-size:.65rem; letter-spacing:.28em;
+      text-transform:uppercase; margin-bottom:1.8rem;
+    }
+    .story-text .st-badge::before { content:''; width:20px; height:1px; background:var(--beige3); }
+    .story-text h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2rem,3.5vw,3.2rem); font-weight:300;
+      color:var(--white); line-height:1.1; margin-bottom:1.5rem;
+    }
+    .story-text h2 em { font-style:italic; color:var(--beige3); }
+    .story-text p {
+      font-size:.83rem; line-height:2; color:rgba(255,255,255,.45);
+      margin-bottom:1rem;
+    }
+    .story-stats {
+      display:flex; gap:3rem; padding:2rem 0;
+      border-top:1px solid rgba(212,197,169,.1);
+      border-bottom:1px solid rgba(212,197,169,.1);
+      margin:2rem 0;
+    }
+    .st-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.4rem; font-weight:300; color:var(--beige3); display:block;
+    }
+    .st-label { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.3); }
+
+    /* ── PILLARS ── */
+    .pillars { padding:6rem 5rem; background:var(--beige); }
+    .pillars-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; }
+    .pillar { padding:2.5rem 1.5rem; border:1px solid var(--beige2); background:var(--white); }
+    .pillar-icon {
+      width:48px; height:48px; background:var(--black);
+      display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem;
+    }
+    .pillar-icon svg { width:22px; height:22px; stroke:var(--beige3); fill:none; stroke-width:1.5; }
+    .pillar h3 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.25rem; font-weight:400; color:var(--black); margin-bottom:.6rem;
+    }
+    .pillar p { font-size:.78rem; line-height:1.8; color:#666; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding:5rem; background:var(--black2); text-align:center; position:relative; overflow:hidden;
+    }
+    .newsletter::before {
+      content:'VOUFA';
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      font-family:'Cormorant Garamond',serif; font-size:20rem; font-weight:600;
+      color:rgba(255,255,255,.015); white-space:nowrap; pointer-events:none;
+      letter-spacing:.2em;
+    }
+    .newsletter > * { position:relative; z-index:1; }
+    .nl-eyebrow {
+      display:inline-flex; align-items:center; gap:.7rem;
+      color:var(--beige3); font-size:.65rem; letter-spacing:.3em;
+      text-transform:uppercase; margin-bottom:1.5rem;
+    }
+    .nl-eyebrow::before, .nl-eyebrow::after { content:''; width:24px; height:1px; background:var(--beige3); }
+    .newsletter h2 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.8rem,3.5vw,3rem); font-weight:300;
+      color:var(--white); margin-bottom:.8rem;
+    }
+    .newsletter h2 em { font-style:italic; color:var(--beige3); }
+    .newsletter p { color:rgba(255,255,255,.4); font-size:.8rem; margin-bottom:2.5rem; }
+    .nl-form { display:flex; max-width:500px; margin:0 auto; }
+    .nl-form input {
+      flex:1; padding:1rem 1.5rem;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(212,197,169,.2);
+      border-right:none; color:var(--white);
+      font-family:'Montserrat',sans-serif; font-size:.8rem;
+      outline:none;
+    }
+    .nl-form input::placeholder { color:rgba(255,255,255,.25); }
+    .nl-form button {
+      padding:1rem 2rem; background:var(--beige3); border:none;
+      color:var(--black); font-family:'Montserrat',sans-serif;
+      font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; cursor:pointer;
+      transition:background .3s; white-space:nowrap;
+    }
+    .nl-form button:hover { background:var(--beige4); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--black); padding:4rem 5rem 2rem; }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:3rem; margin-bottom:3rem;
+      padding-bottom:3rem; border-bottom:1px solid rgba(212,197,169,.08);
+    }
+    .f-brand .f-logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2rem; letter-spacing:.3em; color:var(--white);
+      display:block; margin-bottom:1.2rem;
+    }
+    .f-brand p { font-size:.78rem; line-height:1.9; color:rgba(255,255,255,.35); max-width:240px; }
+    .f-col h4 {
+      font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--beige3); margin-bottom:1.4rem; font-weight:500;
+    }
+    .f-col ul { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+    .f-col a {
+      color:rgba(255,255,255,.3); text-decoration:none; font-size:.78rem;
+      transition:color .2s; letter-spacing:.04em;
+    }
+    .f-col a:hover { color:var(--beige3); }
+    .footer-bottom {
+      display:flex; align-items:center; justify-content:space-between;
+      font-size:.7rem; color:rgba(255,255,255,.25);
+    }
+    .f-social { display:flex; gap:2rem; }
+    .f-social a {
+      color:rgba(255,255,255,.25); text-decoration:none; font-size:.68rem;
+      letter-spacing:.15em; text-transform:uppercase; transition:color .2s;
+    }
+    .f-social a:hover { color:var(--beige3); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px) {
+      nav, .heritage-launch, .categories, .products, .story, .pillars, .newsletter, footer { padding-left:2.5rem; padding-right:2.5rem; }
+      .hero-left { padding:0 2.5rem; }
+      .cat-grid { grid-template-columns:repeat(2,1fr); }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .pillars-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px) {
+      nav { padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      .hero { align-items:flex-end; padding-bottom:4rem; }
+      .hero-left { padding:0 1.5rem; }
+      .hero-right { display:none; }
+      .heritage-launch { grid-template-columns:1fr; padding:3rem 1.5rem; gap:3rem; text-align:center; }
+      .hl-text p { margin:0 auto 2rem; }
+      .hl-features { align-items:center; }
+      .story { grid-template-columns:1fr; padding:4rem 1.5rem; gap:3rem; }
+      .categories, .products, .pillars { padding:4rem 1.5rem; }
+      .newsletter { padding:3.5rem 1.5rem; }
+      .nl-form { flex-direction:column; }
+      footer { padding:3rem 1.5rem 1.5rem; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:1rem; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">VOUFA</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-glow a"></div>
+  <div class="hero-glow b"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection 2026</div>
+    <h1>Where <em>Elegance</em><br/>Meets Purpose</h1>
+    <p class="hero-desc">Handcrafted ladies bags designed for the woman who carries her world beautifully. Totes, satchels, slings and our iconic Heritage collection.</p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-black">Explore Collections</a>
+      <a href="#heritage" class="btn-ghost">Heritage Launch →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bag-wrap">
+      <div class="big-bag">
+        <div class="big-bag-handle"></div>
+        <div class="big-bag-body">
+          <div class="big-bag-strap"></div>
+          <div class="big-bag-clasp"></div>
+        </div>
+        <div class="big-bag-shadow"></div>
+      </div>
+      <div class="bag-tag-float">
+        <strong>Heritage Tote</strong>
+        No. 001 — Limited
+      </div>
+      <div class="bag-pill">
+        <div class="bag-pill-dot"></div>
+        <span>Now Launching</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Heritage Collection</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Tote Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Satchel Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Sling Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Free Shipping ₹2999+</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Genuine Leather</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Handcrafted in India</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Heritage Collection</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Tote Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Satchel Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Sling Bags</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Free Shipping ₹2999+</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Genuine Leather</div>
+    <div class="marquee-item"><span class="marquee-dot">◆</span> Handcrafted in India</div>
+  </div>
+</div>
+
+<!-- HERITAGE LAUNCH -->
+<section class="heritage-launch" id="heritage">
+  <div class="hl-text reveal">
+    <div class="launch-badge">◆ Exclusive Launch 2026</div>
+    <h2>The <em>Heritage</em><br/>Tote Collection</h2>
+    <p>A tribute to timeless craftsmanship. The Heritage Tote is hand-stitched by master artisans, numbered individually, and designed to become more beautiful with every passing year.</p>
+    <div class="hl-features">
+      <div class="hl-feature">Hand-stitched genuine leather</div>
+      <div class="hl-feature">Individually numbered — limited pieces</div>
+      <div class="hl-feature">Comes with a certificate of authenticity</div>
+      <div class="hl-feature">Signature beige lining with gold hardware</div>
+    </div>
+    <a href="#" class="btn-black" style="display:inline-block">Discover Heritage Tote →</a>
+  </div>
+
+  <div class="hl-visual reveal">
+    <div class="hl-glow"></div>
+    <div class="hl-bag-wrap">
+      <div class="hl-bag-card">
+        <svg viewBox="0 0 140 160" fill="none">
+          <path d="M30 50 Q70 35 110 50 L120 130 Q120 145 70 145 Q20 145 20 130 Z"
+            fill="rgba(212,197,169,0.12)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+          <path d="M45 50 Q45 22 70 22 Q95 22 95 50"
+            stroke="rgba(212,197,169,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <line x1="20" y1="85" x2="120" y2="85"
+            stroke="rgba(212,197,169,0.2)" stroke-width="1" stroke-dasharray="5 4"/>
+          <rect x="54" y="100" width="32" height="20" rx="3"
+            fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.4)" stroke-width="1"/>
+          <circle cx="70" cy="110" r="5"
+            fill="rgba(212,197,169,0.6)"/>
+        </svg>
+        <div class="hl-bag-label">
+          <span>VOUFA</span>
+          <small>Heritage Collection</small>
+        </div>
+        <div class="hl-badge-corner">Limited</div>
+      </div>
+      <div class="hl-num-tag">Heritage Tote · No. 001</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header reveal">
+    <div class="s-eyebrow">Shop By Style</div>
+    <h2>Our <em>Collections</em></h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="cat-grid">
+
+    <div class="cat-card ct reveal">
+      <div class="cat-inner">
+        <svg class="cat-svg" viewBox="0 0 180 200" fill="none">
+          <path d="M40 55 Q90 38 140 55 L152 165 Q152 178 90 178 Q28 178 28 165 Z"
+            fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+          <path d="M58 55 Q58 28 90 28 Q122 28 122 55"
+            stroke="rgba(212,197,169,0.7)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <line x1="28" y1="100" x2="152" y2="100"
+            stroke="rgba(212,197,169,0.2)" stroke-width="1" stroke-dasharray="6 4"/>
+          <circle cx="90" cy="130" r="7" fill="rgba(212,197,169,0.4)"/>
+        </svg>
+      </div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Spacious · Structured</div>
+        <div class="cat-name">Tote Bags</div>
+        <a href="#" class="cat-cta">Shop Now <span class="cat-arrow">→</span></a>
+      </div>
+      <span class="cat-pill">New</span>
+    </div>
+
+    <div class="cat-card cs reveal">
+      <div class="cat-inner">
+        <svg class="cat-svg" viewBox="0 0 180 200" fill="none">
+          <rect x="28" y="65" width="124" height="105" rx="7"
+            fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+          <path d="M28 65 Q90 48 152 65"
+            stroke="rgba(212,197,169,0.4)" stroke-width="1.5" fill="rgba(212,197,169,0.06)"/>
+          <path d="M60 65 Q60 40 90 40 Q120 40 120 65"
+            stroke="rgba(212,197,169,0.7)" stroke-width="3.5" fill="none"/>
+          <rect x="72" y="105" width="36" height="26" rx="4"
+            fill="rgba(212,197,169,0.25)"/>
+          <circle cx="90" cy="118" r="5" fill="rgba(212,197,169,0.6)"/>
+        </svg>
+      </div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Classic · Refined</div>
+        <div class="cat-name">Satchel Bags</div>
+        <a href="#" class="cat-cta">Shop Now <span class="cat-arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="cat-card csl reveal">
+      <div class="cat-inner">
+        <svg class="cat-svg" viewBox="0 0 180 200" fill="none">
+          <rect x="48" y="72" width="84" height="95" rx="9"
+            fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+          <path d="M48 72 Q82 18 135 46 L147 72"
+            stroke="rgba(212,197,169,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="66" y="110" width="48" height="18" rx="3"
+            fill="rgba(212,197,169,0.2)"/>
+          <circle cx="90" cy="119" r="4" fill="rgba(212,197,169,0.6)"/>
+        </svg>
+      </div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Hands-Free · Chic</div>
+        <div class="cat-name">Sling Bags</div>
+        <a href="#" class="cat-cta">Shop Now <span class="cat-arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="cat-card cc reveal">
+      <div class="cat-inner">
+        <svg class="cat-svg" viewBox="0 0 180 200" fill="none">
+          <rect x="22" y="82" width="136" height="82" rx="11"
+            fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+          <path d="M22 82 Q90 60 158 82"
+            fill="rgba(212,197,169,0.08)" stroke="rgba(212,197,169,0.4)" stroke-width="1.5"/>
+          <circle cx="90" cy="123" r="10" fill="rgba(212,197,169,0.3)"/>
+          <circle cx="90" cy="123" r="5" fill="rgba(212,197,169,0.65)"/>
+        </svg>
+      </div>
+      <div class="cat-overlay">
+        <div class="cat-tag">Evening · Minimal</div>
+        <div class="cat-name">Clutch & More</div>
+        <a href="#" class="cat-cta">Shop Now <span class="cat-arrow">→</span></a>
+      </div>
+      <span class="cat-pill">Trending</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header reveal">
+    <div class="s-eyebrow">Curated Picks</div>
+    <h2>Bestselling <em>Pieces</em></h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="products-grid">
+
+    <div class="prod-card pr1 reveal">
+      <div class="prod-img">
+        <div class="prod-bg">
+          <svg class="prod-svg" viewBox="0 0 140 160" fill="none">
+            <path d="M30 50 Q70 35 110 50 L120 130 Q120 145 70 145 Q20 145 20 130 Z"
+              fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+            <path d="M45 50 Q45 22 70 22 Q95 22 95 50"
+              stroke="rgba(212,197,169,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="105" r="7" fill="rgba(212,197,169,0.45)"/>
+          </svg>
+        </div>
+        <span class="prod-badge badge-heritage">Heritage</span>
+        <div class="prod-wish">♡</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Tote Bag</div>
+        <div class="prod-name">Heritage Tote No. 001</div>
+        <div class="prod-price"><s>₹5,999</s> ₹4,499</div>
+      </div>
+      <div class="prod-foot">
+        <div class="prod-colors">
+          <div class="cdot" style="background:#1A1A1A"></div>
+          <div class="cdot" style="background:#D4C5A9"></div>
+          <div class="cdot" style="background:#8B7355"></div>
+        </div>
+        <button class="add-btn">Add to Bag</button>
+      </div>
+    </div>
+
+    <div class="prod-card pr2 reveal">
+      <div class="prod-img">
+        <div class="prod-bg">
+          <svg class="prod-svg" viewBox="0 0 140 160" fill="none">
+            <rect x="20" y="55" width="100" height="88" rx="6"
+              fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+            <path d="M45 55 Q45 32 70 32 Q95 32 95 55"
+              stroke="rgba(212,197,169,0.6)" stroke-width="3" fill="none"/>
+            <rect x="52" y="88" width="36" height="24" rx="3"
+              fill="rgba(212,197,169,0.25)"/>
+            <circle cx="70" cy="100" r="5" fill="rgba(212,197,169,0.6)"/>
+          </svg>
+        </div>
+        <span class="prod-badge badge-new">New</span>
+        <div class="prod-wish">♡</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Satchel Bag</div>
+        <div class="prod-name">Classic Satchel</div>
+        <div class="prod-price">₹3,799</div>
+      </div>
+      <div class="prod-foot">
+        <div class="prod-colors">
+          <div class="cdot" style="background:#111"></div>
+          <div class="cdot" style="background:#C2AF92"></div>
+        </div>
+        <button class="add-btn">Add to Bag</button>
+      </div>
+    </div>
+
+    <div class="prod-card pr3 reveal">
+      <div class="prod-img">
+        <div class="prod-bg">
+          <svg class="prod-svg" viewBox="0 0 140 160" fill="none">
+            <rect x="38" y="60" width="64" height="78" rx="8"
+              fill="rgba(212,197,169,0.15)" stroke="rgba(212,197,169,0.5)" stroke-width="1.5"/>
+            <path d="M38 60 Q62 14 105 38 L114 60"
+              stroke="rgba(212,197,169,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="70" cy="100" r="6" fill="rgba(212,197,169,0.55)"/>
+          </svg>
+        </div>
+        <span class="prod-badge badge-new">Popular</span>
+        <div class="prod-wish">♡</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-cat">Sling Bag</div>
+        <div class="prod-name">Daylight Sling</div>
+        <div class="prod-price">₹2,999</div>
+      </div>
+      <div class="prod-foot">
+        <div class="prod-colors">
+          <div class="cdot" style="background:#0A0A0A"></div>
+          <div class="cdot" style="background:#D4C5A9"></div>
+          <div class="cdot" style="background:#E8DDD0"></div>
+        </div>
+        <button class="add-btn">Add to Bag</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-img reveal">
+    <div class="story-dot-grid"></div>
+    <div class="story-card">
+      <div class="story-card-inner">
+        <svg viewBox="0 0 120 140" fill="none">
+          <path d="M24 46 Q60 30 96 46 L106 118 Q106 130 60 130 Q14 130 14 118 Z"
+            fill="rgba(212,197,169,0.1)" stroke="rgba(212,197,169,0.45)" stroke-width="1.5"/>
+          <path d="M38 46 Q38 20 60 20 Q82 20 82 46"
+            stroke="rgba(212,197,169,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <line x1="14" y1="78" x2="106" y2="78"
+            stroke="rgba(212,197,169,0.15)" stroke-width="1" stroke-dasharray="5 4"/>
+          <circle cx="60" cy="100" r="8" fill="rgba(212,197,169,0.35)"/>
+          <circle cx="60" cy="100" r="4" fill="rgba(212,197,169,0.7)"/>
+        </svg>
+        <span class="sc-label">VOUFA</span>
+      </div>
+    </div>
+    <div class="story-accent-box"></div>
+  </div>
+
+  <div class="story-text reveal">
+    <div class="st-badge">Our Heritage</div>
+    <h2>Crafted with<br/><em>Generations</em> of Skill</h2>
+    <p>Every Voufa bag begins as a conversation between an artisan and the leather — understanding its grain, its temperament, its potential. We don't manufacture bags. We craft heirlooms.</p>
+    <p>The Heritage Collection is our tribute to that tradition. Each piece takes 48 hours to complete, bears the signature of the artisan who made it, and is numbered for life.</p>
+    <div class="story-stats">
+      <div>
+        <span class="st-num">100%</span>
+        <span class="st-label">Genuine Leather</span>
+      </div>
+      <div>
+        <span class="st-num">48h</span>
+        <span class="st-label">Craft Time</span>
+      </div>
+      <div>
+        <span class="st-num">∞</span>
+        <span class="st-label">Stories Carried</span>
+      </div>
+    </div>
+    <a href="#" class="btn-black" style="display:inline-block">Read Our Story</a>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="section-header reveal">
+    <div class="s-eyebrow">Why Voufa</div>
+    <h2>The <em>Promise</em> We Keep</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Premium Leather</h3>
+      <p>Sourced from India's finest tanneries. Every hide chosen for grain, texture, and longevity.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Lifetime Durability</h3>
+      <p>Built to age beautifully. Voufa bags grow richer and more characterful over time.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3>Handmade Always</h3>
+      <p>No machines, no shortcuts. Every stitch placed by skilled hands with decades of experience.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <h3>Free Delivery</h3>
+      <p>Complimentary shipping on orders above ₹2,999. Arrive in our signature black gift box.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="nl-eyebrow">Stay Connected</div>
+  <h2>Join the <em>Voufa Circle</em></h2>
+  <p>Exclusive previews, early access to drops, and stories from our craft room — directly in your inbox.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="Enter your email address"/>
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <span class="f-logo">VOUFA</span>
+      <p>Crafting bags that carry stories, memories, and the quiet confidence of a woman who knows her worth.</p>
+    </div>
+    <div class="f-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Heritage Tote</a></li>
+        <li><a href="#">Satchel Bags</a></li>
+        <li><a href="#">Sling Bags</a></li>
+        <li><a href="#">Clutch & More</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Voufa. All rights reserved.</span>
+    <div class="f-social">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  // Trigger immediately in case page loads scrolled
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Add to bag feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const orig = this.textContent;
+      this.textContent = '✓ Added';
+      this.style.background = '#1a5c3a';
+      setTimeout(() => {
+        this.textContent = orig;
+        this.style.background = '';
+      }, 1800);
+    });
+  });
+
+  // Wishlist toggle
+  document.querySelectorAll('.prod-wish').forEach(w => {
+    w.addEventListener('click', function () {
+      this.textContent = this.textContent === '♡' ? '♥' : '♡';
+      this.style.color = this.textContent === '♥' ? '#c0392b' : '';
+    });
+  });
+</script>
+</body>
+</html>
